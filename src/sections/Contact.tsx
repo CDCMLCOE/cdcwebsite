@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin, Globe, Users, Star } from 'lucide-react';
 const socials = [
   { id: 'SOC-01', icon: Globe,   label: 'INSTAGRAM', value: '@cdc.mesmlcoe', href: 'https://www.instagram.com/mlcoe_careerhub' },
   { id: 'SOC-02', icon: Users,  label: 'LINKEDIN',  value: 'CDC MES MLCOE',   href: 'https://www.linkedin.com/company/career-development-club-cdc' },
-  { id: 'SOC-03', icon: Star,   label: 'YOUTUBE',   value: '@cdc_mesmlcoe',   href: 'https://twitter.com/cdc_mesmlcoe' },
+  { id: 'SOC-03', icon: Star,   label: 'YOUTUBE',   value: '@cdc.mesmlcoe',   href: 'https://www.youtube.com/@cdc.mesmlcoe' },
 ];
 
 const contacts = [

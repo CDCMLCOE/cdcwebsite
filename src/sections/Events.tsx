@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Clock, User } from 'lucide-react';
+import { client, urlFor } from '../sanity/config/client';
 
 type TagType = 'Inauguration' | 'AI/ML' | 'Deep Learning' | 'IoT' | 'Hands-On' | 'Hardware' | 'Symposium';
 
@@ -28,7 +29,17 @@ interface DaySchedule {
   sessions: Session[];
 }
 
-const schedule: DaySchedule[] = [
+interface SanityEvent {
+  _id: string;
+  title: string;
+  date: string;
+  description?: string;
+  image?: any;
+  link?: string;
+  featured?: boolean;
+}
+
+const fallbackSchedule: DaySchedule[] = [
   {
     day: 1, date: 'May 8, 2026',
     sessions: [
@@ -82,10 +93,25 @@ const schedule: DaySchedule[] = [
 
 export const Events: React.FC = () => {
   const [activeDay, setActiveDay] = useState(0);
+  const [events, setEvents] = useState<SanityEvent[]>([]);
+
+  useEffect(() => {
+    const query = `*[_type == "event"] | order(date desc) {
+      _id,
+      title,
+      date,
+      description,
+      image,
+      link,
+      featured
+    }`;
+    client.fetch(query).then(setEvents).catch(() => {});
+  }, []);
+
+  const schedule = fallbackSchedule;
 
   return (
     <section id="events" className="border-b border-white/10 bg-brutal-black overflow-hidden">
-      {/* Header */}
       <div className="border-b border-white/10 px-4 sm:px-6 py-10 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <motion.div
@@ -100,7 +126,7 @@ export const Events: React.FC = () => {
                 UPCOMING_EVENT
               </div>
               <h2 className="font-display text-[32px] sm:text-[48px] lg:text-[72px] xl:text-[88px] leading-[1.05] tracking-[-0.01em] uppercase text-white">
-                Workshop: Hands On IoT & AI.
+                {events.find(e => e.featured)?.title || 'Workshop: Hands On IoT & AI.'}
               </h2>
             </div>
             <div className="lg:text-right flex-shrink-0">
@@ -115,7 +141,6 @@ export const Events: React.FC = () => {
         </div>
       </div>
 
-      {/* Day selector */}
       <div className="border-b border-white/10 px-4 sm:px-6 py-4 sm:py-6">
         <div className="mx-auto max-w-7xl flex gap-2 flex-wrap justify-start">
           {schedule.map((day, i) => (
@@ -134,7 +159,6 @@ export const Events: React.FC = () => {
         </div>
       </div>
 
-      {/* Active day */}
       <motion.div
         key={activeDay}
         initial={{ opacity: 0, y: 8 }}
@@ -143,7 +167,6 @@ export const Events: React.FC = () => {
         className="px-4 sm:px-6 py-6 sm:py-8"
       >
         <div className="mx-auto max-w-7xl">
-          {/* Day header */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-white/10">
             <div>
               <div className="font-display text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight">
@@ -158,7 +181,6 @@ export const Events: React.FC = () => {
             </div>
           </div>
 
-          {/* Sessions */}
           <div className="space-y-px bg-white/5">
             {schedule[activeDay].sessions.map((session, i) => {
               const tagColor = tagColors[session.tag] || '#FF4D00';
@@ -167,13 +189,11 @@ export const Events: React.FC = () => {
                   key={i}
                   className="bg-brutal-black p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-center hover:bg-white/[0.02] transition-colors"
                 >
-                  {/* Time */}
                   <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-white/50 uppercase tracking-widest lg:w-52 flex-shrink-0">
                     <Clock size={11} />
                     {session.time}
                   </div>
 
-                  {/* Content */}
                   <div className="flex-1">
                     <div className="font-mono text-[9px] sm:text-[10px] font-bold text-white/40 uppercase tracking-[0.3em] mb-2">
                       {session.label}
@@ -187,7 +207,6 @@ export const Events: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Tag */}
                   <div
                     className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 border self-start lg:self-auto flex-shrink-0"
                     style={{ borderColor: tagColor, color: tagColor }}
