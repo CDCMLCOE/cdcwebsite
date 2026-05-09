@@ -4,14 +4,14 @@ import { Mail } from 'lucide-react';
 import { govind, prathamesh, aayush, atharv, mohil, ayush, dnyanratna, gourish} from '../assets/index';
 
 const team = [
-  { id: 'MBR-01', name: 'Govind Gandhi',       role: 'President',            photo: govind,      linkedin: '#', email: '#' },
-  { id: 'MBR-02', name: 'Prathamesh Bhujbal',  role: 'Head of Software',     photo: prathamesh,  linkedin: '#', email: '#' },
-  { id: 'MBR-03', name: 'Aayush Kandhare',     role: 'Secretary',            photo: aayush,      linkedin: '#', email: '#' },
-  { id: 'MBR-04', name: 'Atharv Chougule',     role: 'Head of Finance',      photo: atharv,      linkedin: '#', email: '#' },
-  { id: 'MBR-05', name: 'Mohil Kamble',        role: 'Head of Hardware',     photo: mohil,       linkedin: '#', email: '#' },
-  { id: 'MBR-06', name: 'Ayush Nimbare',       role: 'Digital & Media',      photo: ayush,       linkedin: '#', email: '#' },
-  { id: 'MBR-07', name: 'Dnyanratna Mathpati', role: 'Head of Social Media', photo: dnyanratna,  linkedin: '#', email: '#' },
-  { id: 'MBR-08', name: 'Gourish Katkar', role: 'Head of Communications/Outreach', photo: gourish,  linkedin: '#', email: '#' },
+  { id: 'MBR-01', name: 'Govind Gandhi',       role: 'President',            photo: govind,      linkedin: 'https://www.linkedin.com/in/govind-gandhi-77b5183a4/', email: 'govindgandhi@gmail.com' },
+  { id: 'MBR-02', name: 'Prathamesh Bhujbal',  role: 'Head of Software',     photo: prathamesh,  linkedin: 'https://www.linkedin.com/in/prathamesh-bhujbal-psb', email: 'prathameshbhujbal2007@gmail.com' },
+  { id: 'MBR-03', name: 'Aayush Kandhare',     role: 'Secretary',            photo: aayush,      linkedin: 'https://www.linkedin.com/in/aayush-kandhare-32646538b/', email: 'aayushkandhare07@gmail.com' },
+  { id: 'MBR-04', name: 'Atharv Chougule',     role: 'Head of Finance',      photo: atharv,      linkedin: 'https://www.linkedin.com/in/atharv-chougule-626452393/', email: 'atharvchougule212007@gmail.com' },
+  { id: 'MBR-05', name: 'Mohil Kamble',        role: 'Head of Hardware',     photo: mohil,       linkedin: 'https://www.linkedin.com/in/mohil-kamble-0218b9283/', email: 'mohilmkamble@gmail.com' },
+  { id: 'MBR-06', name: 'Ayush Nimbare',       role: 'Digital & Media',      photo: ayush,       linkedin: 'https://www.linkedin.com/in/ayush-nimbhare-5770532bb/', email: 'nimbhareayush123@gmail.com' },
+  { id: 'MBR-07', name: 'Dnyanratna Mathpati', role: 'Head of Social Media', photo: dnyanratna,  linkedin: 'https://www.linkedin.com/in/dnyanratna-mathpati-5aa8533a8/', email: 'dnyanratnamatpati@gmail.com' },
+  { id: 'MBR-08', name: 'Gourish Katkar',      role: 'Head of Communications/Outreach', photo: gourish,  linkedin: 'https://www.linkedin.com/in/gourish-k-29a43a34a/', email: 'gourishkatkar@gmail.com' },
 ];
 
 const getInitials = (name: string) => name.split(' ').map(n => n[0]).slice(0, 2).join('');
@@ -56,7 +56,7 @@ const MemberCard: React.FC<{ member: typeof team[0]; index: number }> = ({ membe
           </svg>
         </a>
         <a
-          href={member.email}
+          href={`mailto:${member.email}`}
           aria-label={`${member.name} Email`}
           className="w-8 h-8 border border-white/10 flex items-center justify-center text-white/40 hover:border-neon-orange hover:text-neon-orange transition-colors"
         >

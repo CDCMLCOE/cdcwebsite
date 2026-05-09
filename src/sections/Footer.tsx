@@ -63,7 +63,7 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="font-mono text-[10px] font-bold tracking-[0.3em] uppercase text-neon-orange mb-6">CONTACT</h4>
             <div className="space-y-3 font-mono text-[11px] text-white/50">
-              <div className="hover:text-neon-orange transition-colors cursor-default">cdcclub.admin@proton.me</div>
+              <div className="hover:text-neon-orange transition-colors cursor-default">cdc.mlcoe@protonmail.com</div>
               <div className="hover:text-neon-orange transition-colors cursor-default">9158574903</div>
               <div className="leading-relaxed text-white/30">
                 CTS, 30, F.P.28, Karve Road, Pune 411004

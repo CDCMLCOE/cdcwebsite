@@ -20,11 +20,11 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-1 p-8 sm:p-12 lg:p-20 border-b sm:border-b-0 sm:border-r border-white/10"
+            className="flex-1 p-6 sm:p-10 lg:p-14 border-b sm:border-b-0 sm:border-r border-white/10"
           >
             <div className="text-neon-orange font-mono text-[10px] font-bold mb-8 tracking-[0.4em] uppercase">[ABOUT_THE_CELL]</div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-6xl leading-[1.1] tracking-tight uppercase text-white mb-6 sm:mb-8">
-              NURTURING<br />ACADEMIC<br />EXCELLENCE.
+              NURTURING ACADEMIC EXCELLENCE.
             </h2>
             <p className="text-white/60 text-sm leading-relaxed uppercase font-medium mb-4 max-w-lg">
               The Career Development Cell at MES MLCOE is a student-driven initiative dedicated
@@ -43,9 +43,9 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:w-2/5 p-8 sm:p-12 lg:p-20 bg-white/[0.02] flex flex-col justify-between"
+            className="lg:w-2/5 p-6 sm:p-10 lg:p-14 bg-white/[0.02] flex flex-col"
           >
-            <div className="font-mono text-[10px] font-bold text-white/50 uppercase tracking-[0.3em] mb-12">VISION_STATEMENT</div>
+            <div className="font-mono text-[10px] font-bold text-white/50 uppercase tracking-[0.3em] mb-6">VISION_STATEMENT</div>
             <div>
               <div className="font-display text-5xl sm:text-6xl lg:text-7xl text-neon-orange/20 leading-none mb-4">"</div>
               <blockquote className="text-base sm:text-lg lg:text-xl font-medium text-white/70 leading-relaxed uppercase tracking-tight mb-8">
@@ -54,7 +54,7 @@ export const About: React.FC = () => {
               </blockquote>
               <div className="font-mono text-[10px] text-white/50 uppercase tracking-widest">— CDC / MES MLCOE</div>
             </div>
-            <div className="mt-12 h-px w-full bg-white/10 relative overflow-hidden">
+            <div className="mt-6 h-px w-full bg-white/10 relative overflow-hidden">
               <motion.div
                 initial={{ left: '-33.333%' }}
                 animate={{ left: '133.333%' }}
@@ -77,7 +77,7 @@ export const About: React.FC = () => {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ delay: i * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)', transition: { duration: 0.2 } }}
-            className="group bg-brutal-black p-6 sm:p-8 lg:p-10 cursor-default"
+            className="group bg-brutal-black p-5 sm:p-6 lg:p-8 cursor-default"
           >
             <div className="text-neon-orange font-mono text-[10px] font-bold mb-6 tracking-[0.4em] uppercase">[{pillar.tag}]</div>
             <motion.div
